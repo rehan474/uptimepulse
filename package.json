@@ -1,0 +1,20 @@
+{
+  "name": "uptimepulse",
+  "version": "1.0.0",
+  "description": "API uptime monitoring dashboard — status grid, latency p50/p95, incidents, SLO error budget and live check feed",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 5175",
+    "test": "node --test"
+  },
+  "keywords": [
+    "uptime",
+    "monitoring",
+    "dashboard",
+    "slo",
+    "latency",
+    "visualisation",
+    "javascript"
+  ]
+}

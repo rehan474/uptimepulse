@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UptimePulse — API uptime monitoring dashboard</title>
+<meta name="description" content="API uptime, latency, incidents and SLO error budget in one dark command centre. Synthetic demo data." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpolyline points='3,16 10,16 13,8 17,24 20,16 29,16' fill='none' stroke='%232dd4bf' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0b1220" />
+<meta property="og:title" content="UptimePulse — API uptime monitoring dashboard" />
+<meta property="og:description" content="Status grid, latency p50/p95, incidents and SLO error budget in one dark command centre. Synthetic demo data." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="docs/preview.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><polyline class="logo-line" points="3,16 10,16 13,8 17,24 20,16 29,16" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="wordmark">Uptime<em>Pulse</em></span>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#services">Services</a>
+      <a href="#latency">Latency</a>
+      <a href="#incidents">Incidents</a>
+      <a href="#regions">Regions</a>
+      <a href="#live">Live checks</a>
+    </nav>
+    <div class="side-card">
+      <div class="side-card-label">SLO error budget</div>
+      <div class="budget-ring" id="budgetRing" role="img" aria-label="Error budget remaining"></div>
+      <div class="side-card-note" id="budgetNote"></div>
+    </div>
+    <div class="accent-picker" role="group" aria-label="Accent theme">
+      <span>Accent</span>
+      <button data-accent="teal" class="swatch teal" aria-label="Teal accent"></button>
+      <button data-accent="violet" class="swatch violet" aria-label="Violet accent"></button>
+      <button data-accent="amber" class="swatch amber" aria-label="Amber accent"></button>
+    </div>
+    <p class="side-foot">Synthetic demo data.<br/>Fictional services only.</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar" id="overview">
+      <div>
+        <h1>API uptime command centre</h1>
+        <p class="subtitle" id="statusLine"></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="range-switch" role="group" aria-label="Time range">
+          <button data-range="24h">24h</button>
+          <button data-range="7d" class="active">7d</button>
+          <button data-range="30d">30d</button>
+        </div>
+        <button id="exportBtn" class="btn">Export report (.md)</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+    <section class="panel" id="services">
+      <div class="panel-head">
+        <h2>Services</h2>
+        <div class="panel-tools">
+          <input id="serviceSearch" type="search" placeholder="Search services…  ( / )" aria-label="Search services" />
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="operational">Operational</option>
+            <option value="degraded">Degraded</option>
+            <option value="down">Down</option>
+          </select>
+        </div>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <p class="empty" id="serviceEmpty" hidden>No services match your filter.</p>
+    </section>
+
+    <section class="panel detail" id="serviceDetail" hidden aria-live="polite"></section>
+
+    <div class="grid-2">
+      <section class="panel" id="latency">
+        <div class="panel-head"><h2 id="latencyTitle">Latency — p50 vs p95</h2><span class="legend"><i class="dot p50"></i>p50 <i class="dot p95"></i>p95</span></div>
+        <div id="latencyChart"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Error rate</h2><span class="panel-note">% of checks failing</span></div>
+        <div id="errorChart"></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" id="incidents">
+        <div class="panel-head"><h2>Incident timeline</h2><span class="panel-note" id="mttrNote"></span></div>
+        <ol class="timeline" id="incidentList"></ol>
+      </section>
+      <div class="stack">
+        <section class="panel" id="regions">
+          <div class="panel-head"><h2>Region latency</h2><span class="panel-note">share of checks</span></div>
+          <div id="regionPanel"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Status codes</h2><span class="panel-note">last 24h</span></div>
+          <div id="statusCodePanel"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" id="live">
+      <div class="panel-head">
+        <h2>Live check feed <span class="sim-badge">simulated</span></h2>
+        <button id="feedToggle" class="btn small">Pause</button>
+      </div>
+      <ul class="feed" id="feedList" aria-live="off"></ul>
+    </section>
+
+    <footer class="footer">
+      UptimePulse demo — all services, incidents and metrics are <strong>synthetic data generated in your browser</strong>.
+      Nothing here monitors real systems. Built by Mohammad Rehan.
+    </footer>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

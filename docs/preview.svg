@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#070d18"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- sidebar -->
+  <rect x="0" y="0" width="230" height="675" fill="#0a111f"/>
+  <rect x="28" y="28" width="36" height="36" rx="8" fill="#0b1220" stroke="#1b2740"/>
+  <polyline points="33,46 42,46 46,36 51,56 55,46 60,46" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="76" y="53" fill="#e6edf7" font-size="21" font-weight="800">Uptime<tspan fill="#2dd4bf">Pulse</tspan></text>
+  <g fill="#8fa3bf" font-size="15" font-weight="600">
+    <text x="30" y="118" fill="#e6edf7">Overview</text><text x="30" y="152">Services</text>
+    <text x="30" y="186">Latency</text><text x="30" y="220">Incidents</text>
+    <text x="30" y="254">Regions</text><text x="30" y="288">Live checks</text>
+  </g>
+  <rect x="20" y="108" width="3" height="20" fill="#2dd4bf"/>
+  <rect x="24" y="340" width="182" height="190" rx="14" fill="#0b1220" stroke="#1b2740"/>
+  <text x="115" y="372" fill="#8fa3bf" font-size="11" letter-spacing="2" text-anchor="middle">ERROR BUDGET</text>
+  <circle cx="115" cy="438" r="44" fill="none" stroke="#1b2740" stroke-width="9"/>
+  <circle cx="115" cy="438" r="44" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"
+    stroke-dasharray="276" stroke-dashoffset="248" transform="rotate(-90 115 438)"/>
+  <text x="115" y="446" fill="#e6edf7" font-size="22" font-weight="800" text-anchor="middle">10%</text>
+  <text x="115" y="508" fill="#8fa3bf" font-size="12" text-anchor="middle">SLO 99.9% · 7d window</text>
+  <!-- header -->
+  <text x="268" y="62" fill="#e6edf7" font-size="27" font-weight="800">API uptime command centre</text>
+  <circle cx="276" cy="88" r="5" fill="#fbbf24"/>
+  <text x="290" y="93" fill="#8fa3bf" font-size="14">3 active incidents · MTTR 1h 16m · simulated data</text>
+  <rect x="980" y="36" width="180" height="36" rx="10" fill="#0b1220" stroke="#1b2740"/>
+  <rect x="1040" y="36" width="60" height="36" fill="url(#acc)"/>
+  <g fill="#8fa3bf" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="1010" y="59">24h</text><text x="1070" y="59" fill="#04121a">7d</text><text x="1130" y="59">30d</text>
+  </g>
+  <!-- KPI cards -->
+  <g>
+    <rect x="268" y="116" width="216" height="118" rx="14" fill="#0e1626" stroke="#1b2740"/>
+    <rect x="500" y="116" width="216" height="118" rx="14" fill="#0e1626" stroke="#1b2740"/>
+    <rect x="732" y="116" width="216" height="118" rx="14" fill="#0e1626" stroke="#1b2740"/>
+    <rect x="964" y="116" width="216" height="118" rx="14" fill="#0e1626" stroke="#1b2740"/>
+  </g>
+  <g fill="#8fa3bf" font-size="11" letter-spacing="1.6">
+    <text x="288" y="144">OVERALL UPTIME</text><text x="520" y="144">LATENCY P50 / P95</text>
+    <text x="752" y="144">ACTIVE INCIDENTS</text><text x="984" y="144">CHECKS / MIN</text>
+  </g>
+  <g fill="#e6edf7" font-size="30" font-weight="800">
+    <text x="288" y="182">99.91%</text><text x="520" y="182">86 / 193<tspan font-size="15" fill="#8fa3bf"> ms</tspan></text>
+    <text x="752" y="182">3</text><text x="984" y="182">4,375</text>
+  </g>
+  <polyline points="288,216 320,210 352,214 384,204 416,208 464,200" fill="none" stroke="#2dd4bf" stroke-width="2.4"/>
+  <polyline points="520,212 552,206 584,214 616,198 648,206 696,202" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+  <polyline points="752,206 784,212 816,200 848,214 880,196 928,204" fill="none" stroke="#f87171" stroke-width="2.4"/>
+  <polyline points="984,214 1016,208 1048,210 1080,202 1112,206 1160,198" fill="none" stroke="#2dd4bf" stroke-width="2.4"/>
+  <!-- service cards -->
+  <g>
+    <rect x="268" y="256" width="294" height="128" rx="14" fill="#0b1220" stroke="#1b2740"/>
+    <rect x="578" y="256" width="294" height="128" rx="14" fill="#0b1220" stroke="#1b2740"/>
+    <rect x="888" y="256" width="292" height="128" rx="14" fill="#0b1220" stroke="#f87171" stroke-opacity="0.55"/>
+  </g>
+  <g fill="#e6edf7" font-size="16" font-weight="750">
+    <text x="290" y="290">Payments API</text><text x="600" y="290">Checkout API</text><text x="910" y="290">Orders API</text>
+  </g>
+  <g font-size="11" font-weight="800">
+    <text x="478" y="290" fill="#34d399">OPERATIONAL</text>
+    <text x="788" y="290" fill="#fbbf24">DEGRADED</text>
+    <text x="1112" y="290" fill="#f87171">DOWN</text>
+  </g>
+  <g fill="#8fa3bf" font-size="13">
+    <text x="290" y="316">uptime 99.97% · p95 307 ms</text>
+    <text x="600" y="316">uptime 99.82% · p95 812 ms</text>
+    <text x="910" y="316">uptime 98.41% · p95 2,480 ms</text>
+  </g>
+  <g fill="#34d399">
+    <rect x="290" y="336" width="7" height="26" rx="2"/><rect x="302" y="336" width="7" height="26" rx="2"/>
+    <rect x="314" y="340" width="7" height="22" rx="2"/><rect x="326" y="336" width="7" height="26" rx="2"/>
+    <rect x="338" y="336" width="7" height="26" rx="2"/><rect x="350" y="342" width="7" height="20" rx="2" fill="#fbbf24"/>
+    <rect x="362" y="336" width="7" height="26" rx="2"/><rect x="374" y="336" width="7" height="26" rx="2"/>
+    <rect x="386" y="338" width="7" height="24" rx="2"/><rect x="398" y="336" width="7" height="26" rx="2"/>
+    <rect x="410" y="336" width="7" height="26" rx="2"/><rect x="422" y="336" width="7" height="26" rx="2"/>
+    <rect x="434" y="340" width="7" height="22" rx="2"/><rect x="446" y="336" width="7" height="26" rx="2"/>
+    <rect x="458" y="336" width="7" height="26" rx="2"/><rect x="470" y="336" width="7" height="26" rx="2"/>
+    <rect x="482" y="338" width="7" height="24" rx="2"/><rect x="494" y="336" width="7" height="26" rx="2"/>
+    <rect x="506" y="336" width="7" height="26" rx="2"/><rect x="518" y="336" width="7" height="26" rx="2"/>
+  </g>
+  <g fill="#34d399">
+    <rect x="910" y="336" width="7" height="26" rx="2"/><rect x="922" y="336" width="7" height="26" rx="2"/>
+    <rect x="934" y="342" width="7" height="20" rx="2" fill="#fbbf24"/><rect x="946" y="336" width="7" height="26" rx="2"/>
+    <rect x="958" y="336" width="7" height="26" rx="2"/><rect x="970" y="336" width="7" height="26" rx="2"/>
+    <rect x="982" y="338" width="7" height="24" rx="2"/><rect x="994" y="336" width="7" height="26" rx="2"/>
+    <rect x="1006" y="336" width="7" height="26" rx="2"/><rect x="1018" y="340" width="7" height="22" rx="2"/>
+    <rect x="1030" y="336" width="7" height="26" rx="2"/><rect x="1042" y="336" width="7" height="26" rx="2"/>
+    <rect x="1054" y="336" width="7" height="26" rx="2"/><rect x="1066" y="338" width="7" height="24" rx="2"/>
+    <rect x="1078" y="336" width="7" height="26" rx="2"/><rect x="1090" y="336" width="7" height="26" rx="2"/>
+    <rect x="1102" y="346" width="7" height="16" rx="2" fill="#f87171"/><rect x="1114" y="350" width="7" height="12" rx="2" fill="#f87171"/>
+    <rect x="1126" y="348" width="7" height="14" rx="2" fill="#f87171"/><rect x="1138" y="352" width="7" height="10" rx="2" fill="#f87171"/>
+  </g>
+  <!-- latency chart -->
+  <rect x="268" y="406" width="912" height="228" rx="14" fill="#0b1220" stroke="#1b2740"/>
+  <text x="292" y="440" fill="#e6edf7" font-size="16" font-weight="750">Latency — p50 vs p95</text>
+  <polygon points="320,590 420,548 520,566 620,520 720,544 820,500 920,528 1020,486 1130,512 1130,590" fill="#38bdf8" opacity="0.13"/>
+  <polyline points="320,590 420,548 520,566 620,520 720,544 820,500 920,528 1020,486 1130,512" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+  <polyline points="320,596 420,576 520,584 620,562 720,574 820,552 920,566 1020,546 1130,558" fill="none" stroke="#2dd4bf" stroke-width="2.6"/>
+  <text x="268" y="662" fill="#8fa3bf" font-size="12.5">Synthetic demo data — fictional services, not real monitoring.</text>
+</svg>
