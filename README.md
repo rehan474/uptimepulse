@@ -1,3 +1,9 @@
+<div align="center">
+
+![UptimePulse logo](docs/logo.svg)
+
+</div>
+
 # UptimePulse — API uptime monitoring dashboard
 
 [![CI](https://github.com/rehan474/uptimepulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rehan474/uptimepulse/actions/workflows/ci.yml)
