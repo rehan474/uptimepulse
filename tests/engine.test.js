@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   seededRandom, generateDataset, computeKpis, serviceStats, latencySeries,
   incidentStats, regionMix, statusCodeMix, nextCheckEvent, buildReport,
-  percentile, formatDuration, gradeStatus, SLO_TARGET,
+  percentile, formatDuration, gradeStatus, SLO_TARGET, overallStatus, buildEmbedSnippet,
 } from "../src/engine.js";
 
 const data = generateDataset({ seed: 42 });
@@ -123,4 +123,24 @@ test("buildReport is honest markdown with all services", () => {
   assert.match(report, /Overall uptime/);
   assert.match(report, /MTTR/);
   for (const svc of data.services) assert.ok(report.includes(svc.name), svc.name);
+});
+
+test("overallStatus is worst-of across services", () => {
+  const o = overallStatus(data);
+  assert.equal(o.total, data.services.length);
+  assert.equal(o.counts.operational + o.counts.degraded + o.counts.down, o.total);
+  assert.equal(o.status, o.counts.down ? "down" : o.counts.degraded ? "degraded" : "operational");
+  const healthy = { services: [{ status: "operational" }, { status: "operational" }] };
+  assert.equal(overallStatus(healthy).label, "All systems operational");
+});
+
+test("buildEmbedSnippet produces escaped markdown + iframe snippets", () => {
+  const out = buildEmbedSnippet(data, { url: 'https://example.com/status?a="x"', range: "7d" });
+  assert.match(out.summary, /operational/);
+  assert.match(out.markdown, /^\[!\[UptimePulse status:/);
+  assert.match(out.html, /^<iframe src="https:\/\/example\.com\/status\?a=&quot;x&quot;"/);
+  assert.ok(!out.html.includes('a="x"'), "url quotes are escaped");
+  const bare = buildEmbedSnippet(data);
+  assert.match(bare.markdown, /^UptimePulse status:/);
+  assert.match(bare.html, /^<!-- UptimePulse status:/);
 });

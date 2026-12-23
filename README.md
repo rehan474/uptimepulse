@@ -44,6 +44,7 @@ zero dependencies, pure tested engine, runs from any static host.
   plus a status filter
 - **Accent themes** — teal / violet / amber, persisted in `localStorage`
 - **Markdown report export** — one-click status/incident report
+- **Status-page share / embed** — one-click copy of an iframe embed snippet with the current overall status and uptime summary
 - `prefers-reduced-motion` respected; responsive down to mobile
 
 ## How the numbers work

@@ -1,6 +1,6 @@
 import {
   generateDataset, computeKpis, serviceStats, latencySeries, incidentStats,
-  regionMix, statusCodeMix, nextCheckEvent, buildReport, formatDuration, seededRandom,
+  regionMix, statusCodeMix, nextCheckEvent, buildReport, buildEmbedSnippet, formatDuration, seededRandom,
 } from "./src/engine.js";
 
 const data = generateDataset({ seed: 42 });
@@ -234,8 +234,30 @@ $("exportBtn").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
+$("embedBtn").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const { html } = buildEmbedSnippet(data, { url: location.href, range: state.range });
+  try {
+    await navigator.clipboard.writeText(html);
+    btn.textContent = "Embed snippet copied";
+  } catch {
+    btn.textContent = "Copy failed — clipboard unavailable";
+  }
+  setTimeout(() => { btn.textContent = "Copy embed snippet"; }, 2500);
+});
 document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
-  document.querySelectorAll(".nav a").forEach((x) => x.classList.toggle("active", x === a));
+  $("embedBtn").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const { html } = buildEmbedSnippet(data, { url: location.href, range: state.range });
+  try {
+    await navigator.clipboard.writeText(html);
+    btn.textContent = "Embed snippet copied";
+  } catch {
+    btn.textContent = "Copy failed — clipboard unavailable";
+  }
+  setTimeout(() => { btn.textContent = "Copy embed snippet"; }, 2500);
+});
+document.querySelectorAll(".nav a").forEach((x) => x.classList.toggle("active", x === a));
 }));
 
 function renderAll() { renderKpis(); renderServices(); renderDetail(); renderCharts(); }
