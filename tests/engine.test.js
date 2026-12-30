@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   seededRandom, generateDataset, computeKpis, serviceStats, latencySeries,
-  incidentStats, regionMix, statusCodeMix, nextCheckEvent, buildReport,
+  incidentStats, regionMix, statusCodeMix, reliabilityRanking, nextCheckEvent, buildReport,
   percentile, formatDuration, gradeStatus, SLO_TARGET, overallStatus, buildEmbedSnippet,
 } from "../src/engine.js";
 
@@ -143,4 +143,16 @@ test("buildEmbedSnippet produces escaped markdown + iframe snippets", () => {
   const bare = buildEmbedSnippet(data);
   assert.match(bare.markdown, /^UptimePulse status:/);
   assert.match(bare.html, /^<!-- UptimePulse status:/);
+});
+
+test("reliabilityRanking surfaces worst status first with downtime estimate", () => {
+  for (const range of ["24h", "7d", "30d"]) {
+    const rows = reliabilityRanking(data, range, 3);
+    assert.equal(rows.length, 3);
+    assert.equal(rows[0].status, "down");
+    assert.ok(rows.slice(1).every((r) => r.status === "degraded"));
+    for (const row of rows) assert.ok(row.downtimeMin >= 0);
+  }
+  assert.equal(reliabilityRanking(data, "7d", 0).length, 0);
+  assert.ok(reliabilityRanking(data, "30d", 1)[0].downtimeMin >= reliabilityRanking(data, "24h", 1)[0].downtimeMin);
 });

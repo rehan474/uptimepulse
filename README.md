@@ -45,6 +45,7 @@ zero dependencies, pure tested engine, runs from any static host.
 - **Accent themes** — teal / violet / amber, persisted in `localStorage`
 - **Markdown report export** — one-click status/incident report
 - **Status-page share / embed** — one-click copy of an iframe embed snippet with the current overall status and uptime summary
+- **Needs-attention panel** — worst-status services first (down, then degraded), with range uptime, estimated downtime and p95
 - `prefers-reduced-motion` respected; responsive down to mobile
 
 ## How the numbers work
@@ -78,7 +79,7 @@ index.html          layout: sidebar, KPIs, panels, feed
 styles.css          dark theme, accent variables, grid/glow background
 app.js              rendering + interactions (imports the engine)
 src/engine.js       pure analytics: dataset, KPIs, SLO, incidents, report
-tests/engine.test.js  16 unit tests (node:test)
+tests/engine.test.js  19 unit tests (node:test)
 docs/preview.svg    dashboard preview artwork
 ```
 

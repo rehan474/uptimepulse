@@ -1,6 +1,6 @@
 import {
   generateDataset, computeKpis, serviceStats, latencySeries, incidentStats,
-  regionMix, statusCodeMix, nextCheckEvent, buildReport, buildEmbedSnippet, formatDuration, seededRandom,
+  regionMix, statusCodeMix, reliabilityRanking, nextCheckEvent, buildReport, buildEmbedSnippet, formatDuration, seededRandom,
 } from "./src/engine.js";
 
 const data = generateDataset({ seed: 42 });
@@ -189,6 +189,13 @@ function renderRegions() {
     <div class="code-legend">${codes.map((c) => `<span><i class="dot" style="background:${colours[c.code]};margin:0 5px 0 0"></i>${c.code} ${c.share.toFixed(1)}%</span>`).join("")}</div>`;
 }
 
+function renderAttention() {
+  const rows = reliabilityRanking(data, state.range, 3);
+  $("attentionPanel").innerHTML = rows.map((s, i) => `
+    <div class="attention-row"><span>${i + 1}. ${esc(s.name)}</span>
+      <span class="nums">${s.uptime.toFixed(2)}% uptime · ~${formatDuration(s.downtimeMin)} down · p95 ${s.p95} ms</span></div>`).join("");
+}
+
 /* ---------- live feed (simulated) ---------- */
 const feedRand = seededRandom(7);
 function pushFeed() {
@@ -246,19 +253,8 @@ $("embedBtn").addEventListener("click", async (e) => {
   setTimeout(() => { btn.textContent = "Copy embed snippet"; }, 2500);
 });
 document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
-  $("embedBtn").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
-  const { html } = buildEmbedSnippet(data, { url: location.href, range: state.range });
-  try {
-    await navigator.clipboard.writeText(html);
-    btn.textContent = "Embed snippet copied";
-  } catch {
-    btn.textContent = "Copy failed — clipboard unavailable";
-  }
-  setTimeout(() => { btn.textContent = "Copy embed snippet"; }, 2500);
-});
-document.querySelectorAll(".nav a").forEach((x) => x.classList.toggle("active", x === a));
+  document.querySelectorAll(".nav a").forEach((x) => x.classList.toggle("active", x === a));
 }));
 
-function renderAll() { renderKpis(); renderServices(); renderDetail(); renderCharts(); }
+function renderAll() { renderKpis(); renderServices(); renderDetail(); renderCharts(); renderAttention(); }
 renderAll(); renderIncidents(); renderRegions();

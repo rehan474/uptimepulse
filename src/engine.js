@@ -237,6 +237,22 @@ export function incidentStats(data) {
   };
 }
 
+const RANGE_MINUTES = { "24h": 1440, "7d": 7 * 1440, "30d": 30 * 1440 };
+
+/**
+ * Services needing attention first: worst current status (down, then
+ * degraded), then lowest uptime in the range, ties broken by slowest
+ * p95. downtimeMin estimates minutes below 100% uptime in the window.
+ */
+export function reliabilityRanking(data, range = "7d", limit = 3) {
+  const minutes = RANGE_MINUTES[range] ?? RANGE_MINUTES["7d"];
+  const severity = { down: 0, degraded: 1, operational: 2 };
+  return serviceStats(data, range)
+    .map((s) => ({ ...s, downtimeMin: Math.round(((100 - s.uptime) / 100) * minutes) }))
+    .sort((a, b) => severity[a.status] - severity[b.status] || a.uptime - b.uptime || b.p95 - a.p95)
+    .slice(0, Math.max(0, limit));
+}
+
 export function regionMix(data) {
   return [...data.regions].sort((a, b) => b.share - a.share);
 }
